@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOGA FIT STUDIO — Fitness & Yoga 100% Femmes à Casablanca</title>
+  <meta name="description" content="Centre de sport 100% Femmes Rue Abou Kacem El Kotbari Casablanca : TRX, Body Sculpt, Pilates, Yoga, Dance & Boxe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --surface: #131317;
+      --ink: #FFFFFF;
+      --muted: #9CA3AF;
+      --orange: #F97316;
+      --amber: #FB923C;
+      --line: rgba(255,255,255,0.1);
+      --snap: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.58; overflow-x: hidden; }
+    html[dir="rtl"] body, html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: 'Cairo', sans-serif; }
+    h1, h2, h3, .condensed { font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 60; background: rgba(10,10,12,0.85); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; min-height: 68px; }
+    .brand { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 1.45rem; letter-spacing: 0.04em; color: var(--orange); white-space: nowrap; flex-shrink: 0; }
+    .nav-links { display: none; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 0.9rem; font-weight: 700; color: var(--muted); white-space: nowrap; transition: color 0.15s ease; }
+    .nav-links a:hover { color: var(--orange); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 22px;
+      border-radius: 10px; font-weight: 700; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.15s var(--snap), box-shadow 0.2s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--orange), #EA580C); color: #0A0A0C; box-shadow: 0 10px 26px -8px rgba(249,115,22,0.5); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-outline { background: rgba(255,255,255,0.06); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--orange); }
+
+    .header-cta { display: none; }
+    .mobile-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; }
+    .mobile-drawer { display: none; flex-direction: column; gap: 8px; padding: 14px 22px 20px; background: var(--surface); border-top: 1px solid var(--line); }
+    .mobile-drawer.open { display: flex; }
+    @media (min-width: 900px) { .nav-links { display: flex; } .header-cta { display: inline-flex; } .mobile-btn { display: none; } }
+
+    /* Hero + Rotating Neon Halo Accent */
+    .hero { position: relative; padding: 40px 0 68px; background: radial-gradient(50% 55% at 78% 28%, rgba(249,115,22,0.22), transparent 68%); }
+    .hero-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+    .loc-txt { font-size: 0.86rem; font-weight: 600; color: var(--amber); }
+    .lang-bar { display: inline-flex; gap: 4px; background: var(--surface); padding: 4px; border-radius: 10px; border: 1px solid var(--line); }
+    .lang-btn { border: none; background: transparent; padding: 5px 11px; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .lang-btn.active { background: var(--orange); color: #0A0A0C; }
+
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; }
+    @media (min-width: 940px) { .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 44px; } }
+    .hero-title { font-size: clamp(2.6rem, 5vw, 4.3rem); line-height: 0.96; margin-bottom: 16px; }
+    .hero-title span { color: var(--orange); }
+    .hero-sub { font-size: 1.04rem; color: var(--muted); margin-bottom: 26px; max-width: 50ch; }
+
+    /* Studio Neon Circle Visual */
+    .studio-ring-wrap { position: relative; padding: 14px; border-radius: 24px; background: var(--surface); border: 1px solid rgba(249,115,22,0.28); }
+    .studio-ring-wrap::after {
+      content: ""; position: absolute; -inset: 2px; border-radius: 26px; pointer-events: none;
+      box-shadow: 0 0 42px -10px rgba(249,115,22,0.35);
+    }
+    .studio-ring-wrap img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 16px; display: block; }
+
+    /* Classes & Live Intensity Bar */
+    .section { padding: 66px 0; border-top: 1px solid var(--line); }
+    .sec-title { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 26px; }
+    .cls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .cls-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.2s var(--snap), border-color 0.2s ease;
+    }
+    .cls-card:hover { transform: translateY(-4px); border-color: var(--orange); }
+    .cls-title { font-size: 1.45rem; }
+    .cls-desc { font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .meter-track { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+    .meter-fill { height: 100%; background: linear-gradient(90deg, var(--orange), #FACC15); transition: width 0.6s var(--snap); }
+
+    /* Pack Grid */
+    .pack-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .pack-btn {
+      text-align: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px;
+      cursor: pointer; transition: all 0.18s var(--snap);
+    }
+    .pack-btn.active, .pack-btn:hover { border-color: var(--orange); background: rgba(249,115,22,0.1); }
+    .pack-btn strong { display: block; font-size: 1.05rem; }
+    .pack-btn span { color: var(--orange); font-weight: 800; font-size: 1.15rem; }
+
+    /* Booking */
+    .book-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 900px) { .book-grid { grid-template-columns: 1.2fr 0.8fr; align-items: start; } }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .field input, .field select { min-height: 44px; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--line); background: #1B1C22; }
+    .field select option { background: #131317; }
+    .field input.invalid { border-color: #EF4444; }
+    .q-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.92rem; color: var(--muted); }
+    .q-total { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 800; font-size: 1.35rem; margin-bottom: 16px; }
+    .q-total span:last-child { color: var(--orange); }
+    .form-error { display: none; color: #F87171; font-size: 0.85rem; margin-bottom: 10px; font-weight: 600; }
+    .form-error.visible { display: block; }
+    #wa-ready-box { display: none; margin-top: 14px; padding: 12px; border-radius: 12px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.35); font-size: 0.85rem; }
+    #wa-ready-box.visible { display: block; }
+    #wa-ready-link { display: inline-block; margin-top: 4px; color: #4ADE80; font-weight: 800; text-decoration: underline; }
+
+    .site-footer { border-top: 1px solid var(--line); padding: 28px 0 38px; font-size: 0.85rem; color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .wa-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 55; width: 50px; height: 50px; border-radius: 14px;
+      background: #22C55E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 26px rgba(34,197,94,0.35); transition: transform 0.2s var(--snap);
+    }
+    .wa-fab:hover { transform: translateY(-3px); }
+    html[dir="rtl"] .wa-fab { right: auto; left: 18px; }
+
+    .reveal { opacity: 0; transform: translateX(-16px); transition: opacity 0.45s var(--snap), transform 0.45s var(--snap); }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; } .reveal { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="#top" class="brand">YOGA FIT STUDIO</a>
+      <nav class="nav-links">
+        <a href="#classes" data-i18n="navCls">Disciplines</a>
+        <a href="#packs" data-i18n="navPks">Formules</a>
+        <a href="#booking" data-i18n="navBook">Inscription</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <a href="#booking" class="btn btn-primary header-cta" data-i18n="ctaBook">Séance d’essai</a>
+        <button type="button" class="mobile-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#classes" data-i18n="navCls">Disciplines</a>
+      <a href="#packs" data-i18n="navPks">Formules</a>
+      <a href="#booking" data-i18n="navBook">Inscription</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-toolbar">
+          <div class="loc-txt" data-i18n="city">100% Femmes · Rue Abou Kacem El Kotbari, Casablanca</div>
+          <div class="lang-bar">
+            <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="reveal">
+            <h1 class="hero-title" data-i18n="heroTitle">Sculpt, TRX & Yoga <span>100% Femmes</span></h1>
+            <p class="hero-sub" data-i18n="heroSub">Renforcement musculaire, TRX, Pilates, Body Sculpt, Boxe, Therapy Dance et Rooftop Sunday Reset encadrés par nos coachs à Casablanca.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="#booking" class="btn btn-primary" data-i18n="ctaBook">Réserver une séance</a>
+              <a href="#classes" class="btn btn-outline" data-i18n="ctaExplore">Voir les cours</a>
+            </div>
+          </div>
+
+          <div class="studio-ring-wrap reveal">
+            <img src="assets/studio.jpg" alt="Yoga Fit Studio Casablanca lumière orange TRX et tapis" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="classes">
+      <div class="container">
+        <h2 class="sec-title reveal" data-i18n="clsTitle">Nos Cours & Intensités</h2>
+        <div class="cls-grid" id="cls-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="packs">
+      <div class="container">
+        <h2 class="sec-title reveal" data-i18n="pkTitle">Carnets & Abonnements</h2>
+        <div class="pack-tabs" id="pack-tabs"></div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="container">
+        <h2 class="sec-title reveal" data-i18n="bkTitle">Inscription Rapide WhatsApp</h2>
+        <div class="book-grid">
+          <form class="panel reveal" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="sel-cl" data-i18n="lblCl">Discipline</label>
+                <select id="sel-cl"></select>
+              </div>
+              <div class="field">
+                <label for="sel-pk" data-i18n="lblPk">Carnet</label>
+                <select id="sel-pk"></select>
+              </div>
+              <div class="field">
+                <label for="cust-name" data-i18n="lblName">Nom complet *</label>
+                <input type="text" id="cust-name" placeholder="Ex: Nadia El Amrani" required />
+              </div>
+              <div class="field">
+                <label for="cust-phone" data-i18n="lblPhone">Téléphone / WhatsApp *</label>
+                <input type="tel" id="cust-phone" placeholder="+212 6..." required />
+              </div>
+            </div>
+          </form>
+
+          <aside class="panel reveal">
+            <div class="q-row"><span data-i18n="sumCl">Cours</span><strong id="q-cl">-</strong></div>
+            <div class="q-row"><span data-i18n="sumPk">Formule</span><strong id="q-pk">-</strong></div>
+            <div class="q-total tabular"><span data-i18n="sumTotal">Tarif</span><span id="q-total">150 MAD</span></div>
+            <div class="form-error" id="form-error" data-i18n="errFill">Veuillez saisir votre nom et numéro WhatsApp.</div>
+            <button type="button" class="btn btn-primary" id="btn-wa" style="width:100%;" data-i18n="waBtn">Confirmer sur WhatsApp</button>
+            <div id="wa-ready-box">
+              <div data-i18n="waReadyText">Message prêt :</div>
+              <a id="wa-ready-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container panel reveal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+        <div>
+          <h3 style="font-size:1.65rem;">YOGA FIT STUDIO · @yoga_fit_studio</h3>
+          <p style="color:var(--muted);" data-i18n="city">100% Femmes · Rue Abou Kacem El Kotbari, Casablanca</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://wa.me/212663807763" target="_blank" rel="noopener noreferrer" class="btn btn-primary">WhatsApp · +212 663-807763</a>
+          <a href="https://www.google.com/maps/place/Yoga+fit+studio/@33.5928434,-7.6602113,15z/data=!4m10!1m2!2m1!1syouga+casablanca+!3m6!1s0xda7d39f19b60c91:0x6c3ffb5ad5b9c637!8m2!3d33.5928434!4d-7.6411569!15sCg95b2dhIGNhc2FibGFuY2FaESIPeW9nYSBjYXNhYmxhbmNhkgELeW9nYV9zdHVkaW-aASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVUm9jWE16YWs5UkVBReABAPoBBAgAEDs!16s%2Fg%2F11nfmdxp9z?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Google Maps ↗</a>
+          <a href="https://www.instagram.com/yoga_fit_studio/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="yr"></span> YOGA FIT STUDIO · Casablanca</span>
+      <span><a href="tel:+212663807763">+212 663-807763</a></span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/212663807763" target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.66 15l-1.15 4.2 4.3-1.12A10 10 0 1 0 12 2zm5.5 14.1c-.23.65-1.34 1.24-1.85 1.31-.49.07-1.11.1-1.79-.12-.41-.13-.95-.31-1.63-.6-2.87-1.24-4.74-4.14-4.88-4.33-.14-.19-1.16-1.55-1.16-2.95 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.33.02.52-.1.19-.15.3-.3.47-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.69-.16 1.34z"/></svg>
+  </a>
+
+  <script>
+    // // confirm real prices (WhatsApp +212 663-807763 verified from @yoga_fit_studio bio)
+    const C = {
+  "brand": "YOGA FIT STUDIO",
+  "wa": "212663807763",
+  "waDisplay": "+212 663-807763",
+  "igHandle": "@yoga_fit_studio",
+  "igUrl": "https://www.instagram.com/yoga_fit_studio/",
+  "mapsUrl": "https://www.google.com/maps/place/Yoga+fit+studio/@33.5928434,-7.6602113,15z/data=!4m10!1m2!2m1!1syouga+casablanca+!3m6!1s0xda7d39f19b60c91:0x6c3ffb5ad5b9c637!8m2!3d33.5928434!4d-7.6411569!15sCg95b2dhIGNhc2FibGFuY2FaESIPeW9nYSBjYXNhYmxhbmNhkgELeW9nYV9zdHVkaW-aASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVUm9jWE16YWs5UkVBReABAPoBBAgAEDs!16s%2Fg%2F11nfmdxp9z?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D",
+  "classes": [
+    {
+      "id": "trx",
+      "intensity": 90,
+      "title": {
+        "fr": "TRX Suspension & Gainage",
+        "en": "TRX Suspension Core",
+        "ar": "تدريب TRX والشد"
+      },
+      "desc": {
+        "fr": "Travail fonctionnel au poids du corps sur sangles TRX pour sculpter dos, bras et sangle abdominale.",
+        "en": "Full-body suspension resistance sculpting arms, back and core.",
+        "ar": "تمارين مقاومة بوزن الجسم لشد وتقوية العضلات."
+      }
+    },
+    {
+      "id": "sculpt",
+      "intensity": 85,
+      "title": {
+        "fr": "Body Sculpt & Renforcement",
+        "en": "Body Sculpt Conditioning",
+        "ar": "نحت الجسم وتقوية العضلات"
+      },
+      "desc": {
+        "fr": "Séance tonique haltères légers, élastiques et mouvements ciblés — 100% femmes.",
+        "en": "Toning workout with resistance bands & dumbbells in a women-only setting.",
+        "ar": "حصص تقوية بالأوزان الخفيفة في فضاء مخصص 100% للنساء."
+      }
+    },
+    {
+      "id": "hiit-boxe",
+      "intensity": 95,
+      "title": {
+        "fr": "HIIT & Cardio Boxe",
+        "en": "HIIT & Fitness Boxing",
+        "ar": "كارديو بوكس وHIIT"
+      },
+      "desc": {
+        "fr": "Explosivité, cardio intense et défoulement sous l’éclairage orange signature du studio.",
+        "en": "High-energy interval conditioning and boxing combinations under studio lighting.",
+        "ar": "طاقة عالية وحرق السعرات مع حركات البوكس الرياضي."
+      }
+    },
+    {
+      "id": "yoga-pilates",
+      "intensity": 60,
+      "title": {
+        "fr": "Yoga, Pilates & Sunday Reset",
+        "en": "Yoga, Pilates & Rooftop Reset",
+        "ar": "يوغا، بيلاتس واستشفاء"
+      },
+      "desc": {
+        "fr": "Mobilité, étirements profonds et sessions Rooftop Sunday Reset pour équilibrer le corps.",
+        "en": "Posture recovery, mobility and relaxing Sunday Reset rooftop sessions.",
+        "ar": "استرجاع التوازن والمرونة وحصص الاسترخاء الأسبوعية."
+      }
+    }
+  ],
+  "packs": [
+    {
+      "id": "essai",
+      "price": 150,
+      "label": {
+        "fr": "Séance d’Essai",
+        "en": "Trial Class",
+        "ar": "حصة تجريبية"
+      }
+    },
+    {
+      "id": "pack8",
+      "price": 750,
+      "label": {
+        "fr": "Carnet 8 Séances",
+        "en": "8-Class Pack",
+        "ar": "باقة 8 حصص"
+      }
+    },
+    {
+      "id": "pack12",
+      "price": 1050,
+      "label": {
+        "fr": "Carnet 12 Séances",
+        "en": "12-Class Pack",
+        "ar": "باقة 12 حصة"
+      }
+    },
+    {
+      "id": "illimite",
+      "price": 1400,
+      "label": {
+        "fr": "Accès Illimité / Mois",
+        "en": "Unlimited Monthly",
+        "ar": "دخول مفتوح شهرياً"
+      }
+    }
+  ]
+};
+    const I18N = {
+      fr: { navCls:'Disciplines', navPks:'Formules', navBook:'Inscription', navContact:'Contact', ctaBook:'Séance d’essai', ctaExplore:'Voir les cours', city:'100% Femmes · Rue Abou Kacem El Kotbari, Casablanca', heroTitle:'Sculpt, TRX & Yoga 100% Femmes', heroSub:'Renforcement musculaire, TRX, Pilates, Body Sculpt, Boxe, Therapy Dance et Rooftop Sunday Reset encadrés par nos coachs à Casablanca.', clsTitle:'Nos Cours & Intensités', pkTitle:'Carnets & Abonnements', bkTitle:'Inscription Rapide WhatsApp', lblCl:'Discipline', lblPk:'Carnet', lblName:'Nom complet *', lblPhone:'Téléphone / WhatsApp *', sumCl:'Cours', sumPk:'Formule', sumTotal:'Tarif', errFill:'Veuillez saisir votre nom et numéro WhatsApp.', waBtn:'Confirmer sur WhatsApp', waReadyText:'Message prêt :' },
+      en: { navCls:'Classes', navPks:'Passes', navBook:'Join', navContact:'Contact', ctaBook:'Book Trial', ctaExplore:'View Classes', city:'100% Women · Rue Abou Kacem El Kotbari, Casablanca', heroTitle:'Sculpt, TRX & Yoga 100% Women', heroSub:'TRX suspension, Body Sculpt, Pilates, Boxing, Therapy Dance and Rooftop Sunday Reset guided by female coaches in Casablanca.', clsTitle:'Disciplines & Intensity', pkTitle:'Class Packs & Memberships', bkTitle:'Quick WhatsApp Sign-Up', lblCl:'Class', lblPk:'Pack', lblName:'Full Name *', lblPhone:'Phone / WhatsApp *', sumCl:'Class', sumPk:'Pack', sumTotal:'Price', errFill:'Please enter your name and WhatsApp phone.', waBtn:'Confirm on WhatsApp', waReadyText:'Message ready:' },
+      ar: { navCls:'الحصص', navPks:'الباقات', navBook:'تسجيل', navContact:'تواصل', ctaBook:'حصة تجريبية', ctaExplore:'اكتشفي الحصص', city:'100% للنساء · زنقة أبو القاسم القتباري، الدار البيضاء', heroTitle:'لياقة، TRX ويوغا 100% للنساء', heroSub:'تقوية العضلات، TRX، بيلاتس، بودي سكالبت، ملاكمة لياقية وحصص استرخاء في فضاء مخصص للنساء بالدار البيضاء.', clsTitle:'الحصص ومستوى الطاقة', pkTitle:'البطاقات والاشتراكات', bkTitle:'تسجيل سريع عبر واتساب', lblCl:'الحصة', lblPk:'الباقة', lblName:'الاسم الكامل *', lblPhone:'الهاتف / واتساب *', sumCl:'الحصة', sumPk:'الباقة', sumTotal:'التعريفة', errFill:'المرجو إدخال الاسم ورقم الواتساب.', waBtn:'تأكيد عبر واتساب', waReadyText:'الرسالة جاهزة:' }
+    };
+
+    let selectedPack = C.packs[0].id;
+
+    function renderDynamic() {
+      $('#cls-grid').innerHTML = C.classes.map(c =>
+        '<article class="cls-card reveal in">' +
+          '<h3 class="cls-title">' + c.title[lang] + '</h3>' +
+          '<p class="cls-desc">' + c.desc[lang] + '</p>' +
+          '<div style="font-size:0.78rem;font-weight:700;color:var(--amber);">' + (lang==='ar'?'الشدة':lang==='en'?'Intensity':'Intensité') + ' · ' + c.intensity + '%</div>' +
+          '<div class="meter-track"><div class="meter-fill" style="width:' + c.intensity + '%"></div></div>' +
+          '<button type="button" class="btn btn-outline pick-cl" data-id="' + c.id + '" style="min-height:38px;margin-top:4px;">' + (lang==='ar'?'اختيار':'Choisir') + '</button>' +
+        '</article>'
+      ).join('');
+      $$('.pick-cl').forEach(b => b.addEventListener('click', () => {
+        $('#sel-cl').value = b.dataset.id;
+        updateCalc();
+        $('#booking').scrollIntoView({ behavior: 'smooth' });
+      }));
+
+      $('#pack-tabs').innerHTML = C.packs.map(p =>
+        '<button type="button" class="pack-btn' + (p.id===selectedPack?' active':'') + '" data-id="' + p.id + '">' +
+          '<strong>' + p.label[lang] + '</strong>' +
+          '<span class="tabular">' + p.price + ' MAD</span>' +
+        '</button>'
+      ).join('');
+      $$('.pack-btn').forEach(b => b.addEventListener('click', () => {
+        selectedPack = b.dataset.id;
+        $('#sel-pk').value = selectedPack;
+        renderDynamic();
+      }));
+
+      const pc = $('#sel-cl').value || C.classes[0].id;
+      $('#sel-cl').innerHTML = C.classes.map(c => '<option value="' + c.id + '">' + c.title[lang] + '</option>').join('');
+      $('#sel-cl').value = pc;
+
+      $('#sel-pk').innerHTML = C.packs.map(p => '<option value="' + p.id + '">' + p.label[lang] + ' (' + p.price + ' MAD)</option>').join('');
+      $('#sel-pk').value = selectedPack;
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const c = C.classes.find(x => x.id === $('#sel-cl').value) || C.classes[0];
+      const p = C.packs.find(x => x.id === $('#sel-pk').value) || C.packs[0];
+      selectedPack = p.id;
+      $('#q-cl').textContent = c.title[lang];
+      $('#q-pk').textContent = p.label[lang];
+      $('#q-total').textContent = p.price + ' MAD';
+    }
+
+    function buildWaMessage(name, phone) {
+      const c = C.classes.find(x => x.id === $('#sel-cl').value) || C.classes[0];
+      const p = C.packs.find(x => x.id === $('#sel-pk').value) || C.packs[0];
+      return [
+        'Bonjour Yoga Fit Studio ! Inscription :',
+        '• Cours : ' + c.title.fr,
+        '• Formule : ' + p.label.fr + ' (' + p.price + ' MAD)',
+        '• Adhérente : ' + name + ' | ' + phone
+      ].join('\n');
+    }
+
+    
+    let lang = 'fr';
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+
+    function applyBaseLang(l) {
+      lang = l;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      $$('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      const d = I18N[lang];
+      $$('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (d[k]) el.textContent = d[k];
+      });
+      renderDynamic();
+    }
+
+    function sendWhatsApp() {
+      const nameEl = $('#cust-name');
+      const phoneEl = $('#cust-phone');
+      const n = nameEl.value.trim();
+      const p = phoneEl.value.trim();
+      nameEl.classList.toggle('invalid', !n);
+      phoneEl.classList.toggle('invalid', !p);
+      if (!n || !p) {
+        $('#form-error').classList.add('visible');
+        return;
+      }
+      $('#form-error').classList.remove('visible');
+      const msg = buildWaMessage(n, p);
+      const url = 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent(msg);
+      $('#wa-ready-link').href = url;
+      $('#wa-ready-box').classList.add('visible');
+      const w = window.open(url, '_blank', 'noopener');
+      if (!w) $('#wa-ready-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    $('#yr').textContent = new Date().getFullYear();
+    if ($('#act-date')) $('#act-date').value = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+    $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyBaseLang(b.dataset.lang)));
+    $('#mobile-menu-btn').addEventListener('click', () => $('#mobile-drawer').classList.toggle('open'));
+    $$('#mobile-drawer a').forEach(a => a.addEventListener('click', () => $('#mobile-drawer').classList.remove('open')));
+    $('#btn-wa').addEventListener('click', sendWhatsApp);
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.1 });
+    $$('.reveal').forEach(el => io.observe(el));
+
+    applyBaseLang('fr');
+    
+      $('#sel-cl').addEventListener('change', updateCalc);
+      $('#sel-pk').addEventListener('change', updateCalc);
+    
+  
+  </script>
+</body>
+</html>
